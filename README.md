@@ -60,16 +60,21 @@ src/
    # edite .env e coloque sua ANTHROPIC_API_KEY
    ```
 
-3. Rode o app **com o backend** (precisa da CLI da Vercel, que serve o frontend
-   e as funções `/api` juntos):
+3. Rode o app:
 
    ```bash
-   npm i -g vercel   # só na primeira vez
-   vercel dev
+   npm run dev
    ```
 
-   > Só `npm run dev` (Vite puro) sobe o frontend, mas **não** executa
-   > `/api/chat`. Use `vercel dev` para testar a conversa de ponta a ponta.
+   O próprio `npm run dev` já serve o `/api/chat` (via plugin no
+   `vite.config.js`), então a conversa funciona de ponta a ponta:
+
+   - **Com `ANTHROPIC_API_KEY` no `.env`** → respostas reais da Claude.
+   - **Sem a chave** → **modo demonstração** (resposta falsa em streaming), útil
+     para testar o visual e o fluxo sem gastar nada.
+
+   > Quer validar o ambiente serverless igual ao de produção? Use
+   > `npm i -g vercel && vercel dev`. Mas para o dia a dia, `npm run dev` basta.
 
 ## Como publicar (deploy)
 
